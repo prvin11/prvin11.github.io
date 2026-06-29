@@ -1,58 +1,1034 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Praveen B – Flutter Application Developer with 3+ years of experience building cross-platform apps for Android, iOS and Web using BLoC, Firebase, and Clean Architecture." />
+  <meta name="og:title" content="Praveen B | Flutter Developer" />
+  <meta name="og:description" content="Flutter Developer specializing in BLoC state management, Firebase, custom RenderBox widgets, and Clean Architecture." />
+  <title>Praveen B | Flutter Developer</title>
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+  <style>
+    /* ─── TOKENS ─────────────────────────────────── */
+    :root {
+      --navy:       #0A0F1E;
+      --navy-mid:   #111827;
+      --navy-card:  #141C2E;
+      --navy-border:#1E2A40;
+      --cyan:       #00D4FF;
+      --cyan-dim:   rgba(0, 212, 255, 0.12);
+      --cyan-glow:  rgba(0, 212, 255, 0.25);
+      --teal:       #00B4D8;
+      --white:      #F0F4FF;
+      --grey:       #8A97B0;
+      --grey-mid:   #6B7A99;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+    html { scroll-behavior: smooth; }
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Valentine">
-  <link rel="apple-touch-icon" href="heart_icon.jpg">
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="heart_icon.jpg"/>
+    ::selection { background: var(--cyan); color: var(--navy); }
 
-  <title>valentine</title>
-  <link rel="manifest" href="manifest.json">
+    /* ─── SCROLLBAR ─────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+    /* ─── NAV ───────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--navy-border);
+      transition: all 0.3s var(--ease);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.3rem;
+      color: var(--white); text-decoration: none;
+    }
+    .logo span { color: var(--cyan); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--grey); text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      background: var(--cyan); color: var(--navy);
+      padding: 0.5rem 1.2rem; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+    /* ─── SECTIONS ──────────────────────────────── */
+    section { padding: 6rem 5%; max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem; color: var(--cyan);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-divider {
+      width: 48px; height: 3px;
+      background: var(--cyan);
+      border-radius: 2px; margin-bottom: 2.5rem;
+    }
+
+    /* ─── HERO ───────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding-top: 7rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 5%; padding-right: 5%;
+    }
+
+    .hero-left { animation: fadeUp 0.9s var(--ease) both; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--cyan-dim); border: 1px solid var(--cyan-glow);
+      padding: 0.4rem 0.9rem; border-radius: 100px;
+      font-size: 0.8rem; font-family: var(--font-mono);
+      color: var(--cyan); margin-bottom: 1.5rem;
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4ade80;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.02em; margin-bottom: 0.5rem;
+    }
+    .hero-name .first { color: var(--white); }
+    .hero-name .last { color: var(--cyan); }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--grey); margin-bottom: 1.4rem;
+    }
+    .hero-role .typed { color: var(--cyan); font-weight: 500; }
+
+    .hero-desc {
+      color: var(--grey); font-size: 1rem;
+      max-width: 500px; line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+    .btn-primary {
+      background: var(--cyan); color: var(--navy);
+      padding: 0.8rem 1.8rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 24px var(--cyan-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px var(--cyan-glow); }
+
+    .btn-outline {
+      border: 1px solid var(--navy-border); color: var(--white);
+      padding: 0.8rem 1.8rem; border-radius: 8px;
+      font-weight: 500; font-size: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .hero-socials { display: flex; gap: 1rem; }
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--grey); text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      font-size: 1rem;
+    }
+    .social-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* ─── HERO RIGHT: Flutter Widget Tree ────────── */
+    .hero-right {
+      animation: fadeUp 0.9s 0.2s var(--ease) both;
+      position: relative;
+    }
+
+    .code-window {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--navy-border);
+    }
+
+    .code-titlebar {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.8rem 1.2rem;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-red { background: #FF5F56; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green { background: #27C93F; }
+    .code-filename {
+      font-family: var(--font-mono);
+      font-size: 0.78rem; color: var(--grey);
+      margin-left: 0.4rem;
+    }
+
+    .code-body {
+      padding: 1.5rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+
+    .c-kw   { color: #C792EA; }
+    .c-cls  { color: #FFCB6B; }
+    .c-fn   { color: #82AAFF; }
+    .c-str  { color: #C3E88D; }
+    .c-num  { color: var(--cyan); }
+    .c-cmt  { color: #546E7A; font-style: italic; }
+    .c-var  { color: #F78C6C; }
+    .c-sym  { color: var(--grey); }
+
+    /* floating glow blobs */
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); pointer-events: none; z-index: -1;
+    }
+    .blob-1 { width: 300px; height: 300px; background: rgba(0,212,255,0.08); top: -80px; right: -80px; }
+    .blob-2 { width: 200px; height: 200px; background: rgba(0,180,216,0.06); bottom: -60px; left: -40px; }
+
+    /* ─── METRICS ───────────────────────────────── */
+    #metrics {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 5% 4rem;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .metric-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .metric-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--cyan); line-height: 1;
+    }
+    .metric-label {
+      font-size: 0.82rem; color: var(--grey);
+      margin-top: 0.4rem;
+    }
+
+    /* ─── ABOUT ─────────────────────────────────── */
+    #about { max-width: 1200px; margin: 0 auto; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p { color: var(--grey); line-height: 1.8; margin-bottom: 1rem; }
+    .about-text p span { color: var(--white); font-weight: 500; }
+
+    .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+    .highlight-item {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      transition: border-color 0.2s;
+    }
+    .highlight-item:hover { border-left-color: var(--teal); }
+    .highlight-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem; font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .highlight-desc { font-size: 0.85rem; color: var(--grey); }
+
+    /* ─── SKILLS ─────────────────────────────────── */
+    #skills { max-width: 1200px; margin: 0 auto; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .skill-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.9rem; }
+    .skill-cat {
+      font-family: var(--font-display);
+      font-size: 0.95rem; font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-glow);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    /* ─── EXPERIENCE ─────────────────────────────── */
+    #experience { max-width: 1200px; margin: 0 auto; }
+    .exp-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .exp-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--teal));
+    }
+    .exp-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .exp-role {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 700;
+    }
+    .exp-company { color: var(--cyan); font-size: 1.1rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .exp-period {
+      font-family: var(--font-mono);
+      font-size: 0.82rem; color: var(--grey);
+      background: var(--navy-border);
+      padding: 0.4rem 0.9rem; border-radius: 100px;
+      white-space: nowrap;
+    }
+    .exp-list { list-style: none; }
+    .exp-list li {
+      color: var(--grey); font-size: 0.95rem;
+      line-height: 1.7; padding: 0.5rem 0;
+      border-bottom: 1px solid var(--navy-border);
+      padding-left: 1.2rem; position: relative;
+    }
+    .exp-list li:last-child { border-bottom: none; }
+    .exp-list li::before {
+      content: '▸'; position: absolute; left: 0;
+      color: var(--cyan); font-size: 0.7rem; top: 0.7rem;
+    }
+    .exp-list li strong { color: var(--white); }
+    .exp-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+    /* ─── PROJECTS ───────────────────────────────── */
+    #projects { max-width: 1200px; margin: 0 auto; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .project-card:hover { border-color: var(--cyan); transform: translateY(-5px); }
+    .project-card:hover .project-glow { opacity: 1; }
+    .project-glow {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, var(--cyan-dim) 0%, transparent 100%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .project-emoji { font-size: 2rem; margin-bottom: 1rem; position: relative; z-index: 1; }
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 0.6rem; position: relative; z-index: 1;
+    }
+    .project-desc {
+      color: var(--grey); font-size: 0.9rem;
+      line-height: 1.65; margin-bottom: 1.2rem;
+      position: relative; z-index: 1;
+    }
+    .project-impacts {
+      list-style: none; margin-bottom: 1.2rem;
+      position: relative; z-index: 1;
+    }
+    .project-impacts li {
+      font-size: 0.83rem; color: var(--grey-mid);
+      padding: 0.2rem 0; padding-left: 1.1rem; position: relative;
+    }
+    .project-impacts li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--cyan);
+    }
+    .project-impacts li strong { color: var(--cyan); }
+
+    /* ─── EDUCATION ──────────────────────────────── */
+    #education { max-width: 1200px; margin: 0 auto; }
+    .edu-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px; padding: 2rem;
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    .edu-icon {
+      width: 56px; height: 56px; min-width: 56px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-glow);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .edu-uni { color: var(--cyan); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .edu-meta { color: var(--grey); font-size: 0.85rem; }
+    .edu-pivot {
+      margin-top: 1rem; background: var(--navy);
+      border: 1px solid var(--navy-border);
+      border-radius: 10px; padding: 0.8rem 1rem;
+      font-size: 0.85rem; color: var(--grey);
+    }
+    .edu-pivot strong { color: var(--cyan); }
+
+    /* ─── CONTACT ─────────────────────────────────── */
+    #contact { max-width: 900px; margin: 0 auto; text-align: center; }
+    #contact .section-divider { margin: 0 auto 2.5rem; }
+    .contact-tagline {
+      color: var(--grey); font-size: 1.05rem;
+      max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; margin-bottom: 3rem;
+    }
+    .contact-item {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 14px; padding: 1.5rem;
+      text-decoration: none; color: var(--white);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .contact-item:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .contact-item-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .contact-item-label { font-size: 0.78rem; color: var(--grey); margin-bottom: 0.25rem; }
+    .contact-item-val { font-size: 0.88rem; font-weight: 500; }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      text-align: center; padding: 2.5rem 5%;
+      border-top: 1px solid var(--navy-border);
+      color: var(--grey); font-size: 0.82rem;
+    }
+    footer span { color: var(--cyan); }
+
+    /* ─── ANIMATIONS ─────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+    .cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--cyan); margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; padding-top: 6rem; gap: 2.5rem; }
+      .hero-right { display: none; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 60px; left: 0; right: 0;
+        background: var(--navy-mid);
+        border-bottom: 1px solid var(--navy-border);
+        padding: 1.5rem 5%;
+        z-index: 99; gap: 1.2rem;
+      }
+      .skills-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
+
 <body>
-  <script src="flutter_bootstrap.js" async></script>
 
-  <script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
-    // TODO: Add SDKs for Firebase products that you want to use
-    // https://firebase.google.com/docs/web/setup#available-libraries
+<!-- ─── NAV ─────────────────────────────────────────── -->
+<nav id="navbar">
+  <a href="#home" class="logo">PB<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:112praveenb112@gmail.com" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
 
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyB-XIcI2RJS6EoTORaRWK8hge91SfzCIzk",
-      authDomain: "valentine-c8b79.firebaseapp.com",
-      projectId: "valentine-c8b79",
-      storageBucket: "valentine-c8b79.firebasestorage.app",
-      messagingSenderId: "753803651490",
-      appId: "1:753803651490:web:94f0f6735cf4fe25a2aafb"
-    };
+<!-- ─── HERO ─────────────────────────────────────────── -->
+<div id="home">
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Open to opportunities
+    </div>
 
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-  </script>
+    <h1 class="hero-name">
+      <div class="first">Praveen</div>
+      <div class="last">B.</div>
+    </h1>
+
+    <p class="hero-role">
+      &gt;&nbsp;<span class="typed" id="typed"></span><span class="cursor"></span>
+    </p>
+
+    <p class="hero-desc">
+      Flutter developer with <strong>3+ years</strong> building production-grade cross-platform apps for Android, iOS &amp; Web. Specialized in BLoC architecture, Firebase, and custom RenderBox widget development at <strong>Syncfusion</strong>.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+
+    <div class="hero-socials">
+      <a href="https://github.com/" target="_blank" class="social-link" title="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://linkedin.com/" target="_blank" class="social-link" title="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="mailto:112praveenb112@gmail.com" class="social-link" title="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Flutter Widget Tree — Signature Element -->
+  <div class="hero-right">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="code-window">
+      <div class="code-titlebar">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <span class="code-filename">main.dart — Praveen's Stack</span>
+      </div>
+      <div class="code-body"><pre><span class="c-cmt">// 3+ years of production Flutter</span>
+
+<span class="c-kw">void</span> <span class="c-fn">main</span><span class="c-sym">()</span> <span class="c-sym">{</span>
+  <span class="c-fn">runApp</span><span class="c-sym">(</span><span class="c-cls">PraveenApp</span><span class="c-sym">());</span>
+<span class="c-sym">}</span>
+
+<span class="c-kw">class</span> <span class="c-cls">PraveenApp</span> <span class="c-kw">extends</span> <span class="c-cls">StatelessWidget</span> <span class="c-sym">{</span>
+  <span class="c-fn">@override</span>
+  <span class="c-cls">Widget</span> <span class="c-fn">build</span><span class="c-sym">(</span><span class="c-cls">BuildContext</span> context<span class="c-sym">) {</span>
+    <span class="c-kw">return</span> <span class="c-cls">MultiBlocProvider</span><span class="c-sym">(</span>
+      providers<span class="c-sym">: [</span>
+        <span class="c-cls">BlocProvider</span><span class="c-sym">(</span>create<span class="c-sym">: (</span>_<span class="c-sym">) =></span> <span class="c-cls">StockCubit</span><span class="c-sym">()),</span>
+        <span class="c-cls">BlocProvider</span><span class="c-sym">(</span>create<span class="c-sym">: (</span>_<span class="c-sym">) =></span> <span class="c-cls">ExpenseCubit</span><span class="c-sym">()),</span>
+      <span class="c-sym">],</span>
+      child<span class="c-sym">:</span> <span class="c-cls">MaterialApp</span><span class="c-sym">(</span>
+        theme<span class="c-sym">:</span> <span class="c-cls">AppTheme</span>.dark<span class="c-sym">,</span>
+        home<span class="c-sym">:</span> <span class="c-cls">DashboardScreen</span><span class="c-sym">(),</span>
+      <span class="c-sym">),</span>
+    <span class="c-sym">);</span>
+  <span class="c-sym">}</span>
+<span class="c-sym">}</span>
+
+<span class="c-cmt">// Skills: Flutter · BLoC · Firebase</span>
+<span class="c-cmt">//         RenderBox · REST · Clean Arch</span>
+<span class="c-var">const</span> experience <span class="c-sym">=</span> <span class="c-num">3.5</span><span class="c-sym">;</span> <span class="c-cmt">// years</span>
+<span class="c-var">const</span> status <span class="c-sym">=</span> <span class="c-str">'open_to_work'</span><span class="c-sym">;</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ─── METRICS ───────────────────────────────────────── -->
+<div id="metrics" class="reveal">
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-num" data-target="3">0</div>
+      <div class="metric-label">Years of Professional Experience</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num" data-target="2">0</div>
+      <div class="metric-label">Production Apps Shipped</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num" data-suffix="+">50</div>
+      <div class="metric-label">Stocks Tracked in Real-Time</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num" data-suffix="→0">0</div>
+      <div class="metric-label">Critical Production Issues at Syncfusion</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─────────────────────────────────────────── -->
+<section id="about" class="reveal">
+  <div class="section-label">// who I am</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="section-divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Flutter developer with <span>3+ years</span> of full-time professional experience building real-world applications at <span>Syncfusion Software</span> — one of India's leading component library companies used by thousands of developers worldwide.</p>
+      <p>My work spans <span>Android, iOS, and Web</span> from a single Dart codebase. I've architected complex state management with <span>BLoC and Provider</span>, built custom UI using <span>RenderBox internals</span>, and integrated Firebase backend services including Auth, Firestore, and Cloud Storage with role-based security rules.</p>
+      <p>I take ownership of the full delivery cycle: from architecting data flows to debugging root causes to shipping on schedule. My team had <span>zero critical production issues</span> throughout my tenure — something I take genuine pride in.</p>
+      <p>Based in <span>Tamil Nadu, India</span>. Currently seeking my next Flutter role where I can contribute to meaningful products and keep growing.</p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <div class="highlight-title">🏗️ Architecture-First Thinking</div>
+        <div class="highlight-desc">I architect with BLoC and clean separation of UI from business logic, making codebases easier to test, scale, and hand off.</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-title">⚙️ Deep Widget Internals</div>
+        <div class="highlight-desc">I go beyond standard widgets — building custom RenderBox components that standardize core UI and reduce build time across projects.</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-title">🔥 Firebase & Security</div>
+        <div class="highlight-desc">I implement Firestore with granular security rules, defining distinct read/write permissions per role — not just "allow all" rules.</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-title">🔄 Cross-Platform by Default</div>
+        <div class="highlight-desc">Every app I build targets Android, iOS, and Web consistently, with responsive layouts and native-like performance across platforms.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─────────────────────────────────────────── -->
+<section id="skills" class="reveal">
+  <div class="section-label">// technical arsenal</div>
+  <h2 class="section-title">Core Skills</h2>
+  <div class="section-divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <div class="skill-cat">Mobile Development</div>
+      <div class="skill-tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Dart</span>
+        <span class="tag">Android Native</span>
+        <span class="tag">Java</span>
+        <span class="tag">Kotlin</span>
+        <span class="tag">iOS</span>
+        <span class="tag">Web</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧩</div>
+      <div class="skill-cat">State Management</div>
+      <div class="skill-tags">
+        <span class="tag">BLoC</span>
+        <span class="tag">Cubit</span>
+        <span class="tag">Provider</span>
+        <span class="tag">RepositoryProvider</span>
+        <span class="tag">BlocObserver</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔥</div>
+      <div class="skill-cat">Backend & Database</div>
+      <div class="skill-tags">
+        <span class="tag">Firebase Auth</span>
+        <span class="tag">Firestore</span>
+        <span class="tag">Realtime DB</span>
+        <span class="tag">Cloud Storage</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">JSON</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏛️</div>
+      <div class="skill-cat">Architecture & Patterns</div>
+      <div class="skill-tags">
+        <span class="tag">Clean Architecture</span>
+        <span class="tag">MVVM</span>
+        <span class="tag">Repository Pattern</span>
+        <span class="tag">Dependency Injection</span>
+        <span class="tag">GetIt</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-cat">UI & Custom Widgets</div>
+      <div class="skill-tags">
+        <span class="tag">RenderBox</span>
+        <span class="tag">CustomPainter</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Material Design</span>
+        <span class="tag">Animations</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-cat">Tools & Workflow</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">Android Studio</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Xcode</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Hive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─────────────────────────────────────── -->
+<section id="experience" class="reveal">
+  <div class="section-label">// work history</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <div class="section-divider"></div>
+  <div class="exp-card">
+    <div class="exp-top">
+      <div>
+        <div class="exp-company">Syncfusion Software Pvt Ltd</div>
+        <div class="exp-role">Flutter Developer</div>
+      </div>
+      <span class="exp-period">📅 Dec 2022 – Mar 2026 · 3 yrs 4 mos</span>
+    </div>
+    <ul class="exp-list">
+      <li><strong>Custom RenderBox Components:</strong> Built reusable Flutter widgets using RenderBox internals, standardizing core UI components across Android, iOS and Web — reducing widget build time across multiple projects.</li>
+      <li><strong>BLoC & Provider Architecture:</strong> Architected state management for two production apps (Expense Tracker and Stock Analysis), maintaining clean separation of business logic and UI across complex, data-heavy flows.</li>
+      <li><strong>Cross-Platform Delivery:</strong> Developed and maintained mobile applications targeting Android, iOS and Web from a unified Flutter codebase, ensuring consistent performance and responsive layouts across platforms.</li>
+      <li><strong>Firebase Integration & Security:</strong> Integrated Firebase (Firestore, Auth, Cloud Storage) with granular security rules — defining distinct read/write permissions for admin and viewer roles across the platform.</li>
+      <li><strong>Zero Production Issues:</strong> Consistently delivered features on schedule through systematic debugging and root-cause analysis, contributing to zero critical production issues throughout tenure.</li>
+    </ul>
+    <div class="exp-chips">
+      <span class="tag">Flutter</span>
+      <span class="tag">Dart</span>
+      <span class="tag">BLoC</span>
+      <span class="tag">Provider</span>
+      <span class="tag">Firebase</span>
+      <span class="tag">RenderBox</span>
+      <span class="tag">REST APIs</span>
+      <span class="tag">Android</span>
+      <span class="tag">iOS</span>
+      <span class="tag">Web</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ───────────────────────────────────────── -->
+<section id="projects" class="reveal">
+  <div class="section-label">// what I've built</div>
+  <h2 class="section-title">Key Projects</h2>
+  <div class="section-divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-glow"></div>
+      <div class="project-emoji">📈</div>
+      <div class="project-name">Stock Analysis Application</div>
+      <div class="project-desc">
+        Real-time stock monitoring app built with Flutter and Dart, integrating live market APIs to track 50+ stocks simultaneously. Designed to handle high-frequency data updates without UI jank.
+      </div>
+      <ul class="project-impacts">
+        <li>Tracks <strong>50+ stocks</strong> in real time via live market APIs</li>
+        <li>Provider state management handles <strong>high-frequency updates</strong> with smooth UI performance</li>
+        <li>Cross-platform: runs on Android, iOS, and Web</li>
+        <li>Responsive dashboard with drill-down stock detail views</li>
+      </ul>
+      <div class="skill-tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Provider</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Dart</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-glow"></div>
+      <div class="project-emoji">💰</div>
+      <div class="project-name">Expense Tracker Application</div>
+      <div class="project-desc">
+        Personal finance app with Firebase Authentication for secure multi-device login and Firestore for real-time cross-device expense sync. Focused on clean UX and intuitive data categorization.
+      </div>
+      <ul class="project-impacts">
+        <li><strong>Firebase Auth</strong> for secure login across devices</li>
+        <li><strong>Firestore sync</strong> — expenses available on all user devices in real time</li>
+        <li>BLoC architecture keeps data logic fully separated from UI</li>
+        <li>Role-based security rules protect user data at the database level</li>
+      </ul>
+      <div class="skill-tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">BLoC</span>
+        <span class="tag">Firebase Auth</span>
+        <span class="tag">Firestore</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-glow"></div>
+      <div class="project-emoji">🧩</div>
+      <div class="project-name">Custom RenderBox Widget Library</div>
+      <div class="project-desc">
+        Developed a suite of reusable custom widgets using Flutter's low-level RenderBox API at Syncfusion, standardizing UI primitives used across multiple production projects.
+      </div>
+      <ul class="project-impacts">
+        <li>Reduced widget build time across multiple internal projects</li>
+        <li>Widgets target <strong>Android, iOS and Web</strong> from a single implementation</li>
+        <li>Built using Flutter rendering internals beyond standard widget composition</li>
+        <li>Improved consistency of core UI across the product suite</li>
+      </ul>
+      <div class="skill-tags">
+        <span class="tag">RenderBox</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">CustomPainter</span>
+        <span class="tag">Dart</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-glow"></div>
+      <div class="project-emoji">🎬</div>
+      <div class="project-name">Movie Discovery App</div>
+      <div class="project-desc">
+        Cross-platform movie browsing app integrating Trakt API + OMDb for metadata and Amazon CDN for poster images. Solved real ISP-blocking constraints with an alternative API pipeline.
+      </div>
+      <ul class="project-impacts">
+        <li>Trakt API + OMDb pipeline for <strong>ISP-restriction-resilient</strong> data fetching</li>
+        <li>IMDb ID mapping to fetch Amazon CDN poster URLs reliably</li>
+        <li>Flutter/Dart frontend with clean API abstraction layer</li>
+        <li>Graceful fallbacks and error states throughout</li>
+      </ul>
+      <div class="skill-tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Trakt API</span>
+        <span class="tag">OMDb</span>
+        <span class="tag">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ──────────────────────────────────────── -->
+<section id="education" class="reveal">
+  <div class="section-label">// background</div>
+  <h2 class="section-title">Education</h2>
+  <div class="section-divider"></div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Engineering – Automobile Engineering</div>
+      <div class="edu-uni">Anna University – MIT Campus, Chennai</div>
+      <div class="edu-meta">Aug 2018 – Jun 2022 &nbsp;·&nbsp; CGPA: 7.4 / 10</div>
+      <div class="edu-pivot">
+        <strong>Career pivot:</strong> Began learning Flutter during final year of engineering. The systematic, problem-solving mindset from engineering translated directly into clean architecture thinking — leading to a full-time Flutter role at Syncfusion by December 2022, just months after graduating.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────── -->
+<section id="contact" class="reveal">
+  <div class="section-label">// let's connect</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="section-divider"></div>
+  <p class="contact-tagline">
+    I'm actively looking for my next Flutter role — remote, hybrid, or on-site in India. If you're building something meaningful, let's talk.
+  </p>
+  <div class="contact-grid">
+    <a href="mailto:112praveenb112@gmail.com" class="contact-item">
+      <div class="contact-item-icon">✉️</div>
+      <div class="contact-item-label">Email</div>
+      <div class="contact-item-val">112praveenb112@gmail.com</div>
+    </a>
+    <a href="tel:+919790253238" class="contact-item">
+      <div class="contact-item-icon">📞</div>
+      <div class="contact-item-label">Phone</div>
+      <div class="contact-item-val">+91 97902 53238</div>
+    </a>
+    <a href="https://linkedin.com/" target="_blank" class="contact-item">
+      <div class="contact-item-icon">💼</div>
+      <div class="contact-item-label">LinkedIn</div>
+      <div class="contact-item-val">linkedin.com/in/praveenb</div>
+    </a>
+  </div>
+  <a href="mailto:112praveenb112@gmail.com" class="btn-primary" style="font-size:1rem; padding: 1rem 2.5rem;">
+    Send Me a Message 🚀
+  </a>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <p>Designed &amp; built by <span>Praveen B</span> · Flutter Developer &nbsp;·&nbsp; Open to opportunities</p>
+  <p style="margin-top:0.5rem; font-size:0.75rem;">Tamil Nadu, India &nbsp;·&nbsp; 112praveenb112@gmail.com</p>
+</footer>
+
+<script>
+  // ─── Typewriter ───────────────────────────────────────
+  const roles = [
+    'Flutter Developer',
+    'Cross-Platform Engineer',
+    'BLoC Architect',
+    'Firebase Integrator',
+  ];
+  let ri = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typed');
+  function type() {
+    const word = roles[ri];
+    if (!deleting) {
+      el.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, deleting ? 50 : 80);
+  }
+  type();
+
+  // ─── Scroll Reveal ───────────────────────────────────
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── Counter Animation ───────────────────────────────
+  const counters = document.querySelectorAll('.metric-num[data-target]');
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let count = 0;
+        const step = Math.ceil(target / 40);
+        const timer = setInterval(() => {
+          count = Math.min(count + step, target);
+          el.textContent = count + (el.dataset.suffix || '+');
+          if (count >= target) clearInterval(timer);
+        }, 40);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  // ─── Hamburger Menu ──────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  // ─── Navbar shadow on scroll ─────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 20 ? '0 4px 32px rgba(0,0,0,0.4)' : 'none';
+  });
+</script>
 </body>
 </html>
